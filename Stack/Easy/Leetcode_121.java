@@ -20,24 +20,39 @@ public class Leetcode_121 {
 
     public static int maxProfit(int[] prices) {
 
-        Deque<Integer> stack = new ArrayDeque<>();
+        int min = Integer.MAX_VALUE;
         int max = 0;
 
         for (int i = 0; i < prices.length; i++) {
-            if (!stack.isEmpty()) {
-                if (stack.peek() > prices[i]) {
-                    stack.pop();
-                    stack.push(prices[i]);
-                } else {
-                    max = Math.max(prices[i] - stack.peek(), max);
-                }
+            if (min > prices[i]) {
+                min = prices[i];
             } else {
-                stack.push(prices[i]);
+                max = Math.max(prices[i] - min, max);
             }
         }
 
         return max;
     }
+    // public static int maxProfit(int[] prices) {
+
+    //     Deque<Integer> stack = new ArrayDeque<>();
+    //     int max = 0;
+
+    //     for (int i = 0; i < prices.length; i++) {
+    //         if (!stack.isEmpty()) {
+    //             if (stack.peek() > prices[i]) {
+    //                 stack.pop();
+    //                 stack.push(prices[i]);
+    //             } else {
+    //                 max = Math.max(prices[i] - stack.peek(), max);
+    //             }
+    //         } else {
+    //             stack.push(prices[i]);
+    //         }
+    //     }
+
+    //     return max;
+    // }
 
     public static void main(String[] args) {
 
